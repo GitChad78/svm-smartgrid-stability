@@ -4,8 +4,6 @@ Author: Pablo Soham | Don Bosco Symposium on AI in Education 2026
 Output: review_figures/fig4_accuracy_comparison.png (300 DPI)
 Run:    python review_figures/fig4_accuracy_comparison.py
 """
-import matplotlib
-matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import os
@@ -20,13 +18,13 @@ plt.rcParams.update({'font.family':'DejaVu Sans','figure.facecolor':'white',
     'axes.grid':True,'grid.color':'white','grid.linewidth':1.4})
 
 studies=['Bashir et al.\n2021','Franović et al.\n2023','Ali A et al\n2023',
-    'Lahon et al.\n2024','Lakshmanarao et al. 2024','Hassan et al.\n2024',
-    'Danach et al.\n2025','Chhabra et al. et al.\n2025','Soham\n2026']
+    'Lahon et al.\n2024','Lakshmanarao\net al.\n2024','Hassan et al.\n2024',
+    'Danach et al.\n2025','Chhabra et al.\n2025','Soham\n2026']
 best_acc=[95.8,96.5,97.1,99.5,98.92,97.5,96.0,98.94,97.30]
 svm_acc=[95.8,96.5,None,98.9,98.92,None,96.0,96.52,97.30]
 methods=['SVM/NN','MLP/XGB/SVM','ML+SMOTE','DNN','ANN+SVM',
     'Ensemble','BO-SVM','StarNet','SVM+RF+GB']
-colors=[BM,TL,GN,RD,OR,PU,BD,'#C0392B',BM]
+colors=['#3BA4FF','#3CC9AB','#299E06','#FC6ABC','#FFA60D','#D158F5','#7258F5','#FF581F','#3BA4FF']
 
 x=np.arange(len(studies))
 fig,ax=plt.subplots(figsize=(14,7))
@@ -73,6 +71,4 @@ ax.text(8.6,95.2,'Competitive (95-97%)',fontsize=8,color=OR,style='italic')
 
 plt.tight_layout()
 plt.savefig('review_figures/fig4_accuracy_comparison.png',dpi=300,bbox_inches='tight')
-plt.close()
-print("Saved: review_figures/fig3_accuracy_comparison.png")
-print("Saved: review_figures/fig4_accuracy_comparison.png")
+plt.show()
