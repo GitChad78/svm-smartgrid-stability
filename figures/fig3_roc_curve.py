@@ -1,5 +1,5 @@
 # Figure 3: ROC Curve — SVM (RBF Kernel)
-# Author : Pablo Soham | 2nd Year CS | 2026
+# Author : Soham Ambudkar
 # Output : output_figures/fig3_roc_curve.png  (300 DPI)
 # Usage  : python figures/fig3_roc_curve.py
 # Requires: pip install matplotlib numpy scikit-learn
