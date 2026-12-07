@@ -1,7 +1,7 @@
 """
 Figure 1: Global Renewable Energy Capacity Growth (2015-2025)
 Review Article: ML for Smart Grid Stability Prediction
-Author: Soham Ambudkar | Don Bosco Symposium on AI in Education 2026
+Author: Soham Ambudkar
 Output: review_figures/fig1_renewable_growth.png (300 DPI)
 Run:    python review_figures/fig1_renewable_growth.py
 """
