@@ -22,7 +22,7 @@ classifiers = {
     'Gradient Boost': GradientBoostingClassifier(n_estimators=100,
                      random_state=42),
 }
-print("\n── Training Time Comparison ──────────────────")
+print("\nTraining Time Comparison")
 print(f"{'Classifier':<20} {'Train Time':>12} {'Inference':>12}")
 print("-" * 46)
 for name, clf in classifiers.items():
