@@ -1,5 +1,5 @@
 # Graphical Abstract: Research Pipeline Overview
-# Author : Pablo Soham | 2nd Year CS | 2026
+# Author : Soham Ambudkar
 # Output : output_figures/fig_graphical_abstract.png  (300 DPI)
 # Usage  : python figures/fig_graphical_abstract.py
 # Requires: pip install matplotlib
