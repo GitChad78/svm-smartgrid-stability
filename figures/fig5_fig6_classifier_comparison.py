@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-# ── Reported values from manuscript (Section 5.7 extended comparison) ────────
+# Reported values from manuscript (Section 5.7 extended comparison)
 results_reported = {
     'SVM (RBF)'     : {'acc': 0.9730, 'auc': 0.9964, 'cv_mean': 0.9600, 'cv_std': 0.0016},
     'Random Forest' : {'acc': 0.9240, 'auc': 0.9806, 'cv_mean': 0.9159, 'cv_std': 0.0121},
@@ -27,7 +27,6 @@ cvs   = [results_reported[n]['cv_mean'] for n in names]
 
 os.makedirs('output_figures', exist_ok=True)
 
-# ── Figure 5: Bar Chart ───────────────────────────────────────────────────────
 x = np.arange(len(names))
 w = 0.25
 
