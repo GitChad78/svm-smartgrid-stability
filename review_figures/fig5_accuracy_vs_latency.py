@@ -1,8 +1,8 @@
 """
 Figure 5: Accuracy vs Inference Latency Trade-off (Bubble Chart)
 Author: Soham Ambudkar
-Output: review_figures/fig5_accuracy_vs_latency.png (300 DPI)
-Run:    python review_figures/fig5_accuracy_vs_latency.py
+Output: review_images/fig5_accuracy_vs_latency.png (300 DPI)
+Run:    python review_images/fig5_accuracy_vs_latency.py
 """
 import matplotlib
 matplotlib.use('Agg')
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-os.makedirs('review_figures', exist_ok=True)
+os.makedirs('review_images', exist_ok=True)
 
 BD='#1A3C5E'; GR='#7F8C8D'
 plt.rcParams.update({'font.family':'DejaVu Sans','figure.facecolor':'white',
@@ -66,6 +66,6 @@ ax.annotate('SVM offers the best\naccuracy-latency-size\ncombination',
     bbox=dict(boxstyle='round,pad=0.4',facecolor='#E8F4FD',edgecolor=BD))
 
 plt.tight_layout()
-plt.savefig('review_figures/fig5_accuracy_vs_latency.png',dpi=300,bbox_inches='tight')
+plt.savefig('review_images/fig5_accuracy_vs_latency.png',dpi=300,bbox_inches='tight')
 plt.close()
-print("Saved: review_figures/fig5_accuracy_vs_latency.png")
+print("Saved: review_images/fig5_accuracy_vs_latency.png")
