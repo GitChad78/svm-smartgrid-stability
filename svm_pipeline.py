@@ -1,8 +1,8 @@
-# ─────────────────────────────────────────────────────────────
+
 # SVM-Based Smart Grid Stability Prediction Pipeline
-# Author: Pablo Soham | 2nd Year CS | 2026
+# Author: Soham Ambudkar
 # Dataset: UCI Smart Grid Stability (ID: 471)
-# ─────────────────────────────────────────────────────────────
+
 
 import os
 import pandas as pd
