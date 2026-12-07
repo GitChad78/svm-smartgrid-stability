@@ -1,6 +1,6 @@
 """
 Figure 6: Feature Importance Heatmap
-Author: Soham | Don Bosco Symposium on AI in Education 2026
+Author: Soham Ambudkar
 Output: review_figures/fig6_feature_importance_heatmap.png (300 DPI)
 Run:    python review_figures/fig6_feature_importance_heatmap.py
 """
