@@ -1,8 +1,8 @@
-# ─────────────────────────────────────────────────────────────────────────────
+
 # Extended Pipeline: SVM + Random Forest + Gradient Boosting Comparison
-# Author : Pablo Soham | 2nd Year CS | 2026
+# Author : Soham Ambudkar
 # Dataset: UCI Smart Grid Stability (ID: 471)
-# ─────────────────────────────────────────────────────────────────────────────
+
 
 import os
 import pandas as pd
