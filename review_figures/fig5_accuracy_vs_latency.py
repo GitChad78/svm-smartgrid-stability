@@ -1,13 +1,6 @@
-
-
-
-
-
-
-
 """
 Figure 5: Accuracy vs Inference Latency Trade-off (Bubble Chart)
-Author: Soham | Don Bosco Symposium on AI in Education 2026
+Author: Soham Ambudkar
 Output: review_figures/fig5_accuracy_vs_latency.png (300 DPI)
 Run:    python review_figures/fig5_accuracy_vs_latency.py
 """
