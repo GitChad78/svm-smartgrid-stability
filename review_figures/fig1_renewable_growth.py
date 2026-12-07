@@ -2,8 +2,8 @@
 Figure 1: Global Renewable Energy Capacity Growth (2015-2025)
 Review Article: ML for Smart Grid Stability Prediction
 Author: Soham Ambudkar
-Output: review_figures/fig1_renewable_growth.png (300 DPI)
-Run:    python review_figures/fig1_renewable_growth.py
+Output: review_images/fig1_renewable_growth.png (300 DPI)
+Run:    python review_images/fig1_renewable_growth.py
 """
 import matplotlib
 matplotlib.use('Agg')
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-os.makedirs('review_figures', exist_ok=True)
+os.makedirs('review_images', exist_ok=True)
 
 years  = np.array([2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025])
 solar  = np.array([222, 291, 385, 480, 586, 714, 843,1053,1419,1800,2200])
@@ -65,6 +65,6 @@ fig.suptitle('Figure 1: Global Renewable Energy Growth - The Context for Smart G
     'Stability Challenges  |  Source: IEA Renewables 2023',
     fontsize=12,color=BLUE_DARK,y=1.01,fontweight='bold')
 plt.tight_layout()
-plt.savefig('review_figures/fig1_renewable_growth.png',dpi=300,bbox_inches='tight')
+plt.savefig('review_images/fig1_renewable_growth.png',dpi=300,bbox_inches='tight')
 plt.close()
-print("Saved: review_figures/fig1_renewable_growth.png")
+print("Saved: review_images/fig1_renewable_growth.png")
