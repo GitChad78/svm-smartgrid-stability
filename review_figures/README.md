@@ -1,7 +1,5 @@
 # review_figures/
 Python scripts to generate all 7 review article figures.
-Submitted to: International Symposium on AI in Education
-Don Bosco College of Engineering, Goa | 02 May 2026
 
 Run all figures:
     pip install matplotlib numpy seaborn scikit-learn
