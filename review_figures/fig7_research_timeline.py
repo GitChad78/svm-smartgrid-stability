@@ -1,8 +1,8 @@
 """
 Smart Grid Stability Research Timeline (2018-2026)
 Author: Soham Ambudkar
-Output: review_figures/smart_grid_timeline_2018_2026.png (400 DPI)
-Run:    python review_figures/fig_timeline.py
+Output: review_images/smart_grid_timeline_2018_2026.png (400 DPI)
+Run:    python review_images/fig_timeline.py
 """
 import matplotlib
 matplotlib.use('Agg')          # change to 'TkAgg'/'QtAgg' (or remove) to use plt.show() interactively
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import os
 
-os.makedirs('review_figures', exist_ok=True)
+os.makedirs('review_images', exist_ok=True)
 plt.rcParams['font.family'] = 'DejaVu Sans'
 
 # colour ramps: (fill, border, title text, body text)
@@ -83,5 +83,5 @@ for x, y, r, label in legend:
     rbox(x, y, 12, 12, RAMP[r][0], RAMP[r][1], r=2)
     ax.text(x + 18, y + 6, label, fontsize=BODY_FS, color=MUTED, va='center')
 
-plt.savefig('review_figures/smart_grid_timeline_2018_2026.png', dpi=400, facecolor='white', bbox_inches='tight', pad_inches=0.1)
+plt.savefig('review_images/smart_grid_timeline_2018_2026.png', dpi=400, facecolor='white', bbox_inches='tight', pad_inches=0.1)
 plt.show()
