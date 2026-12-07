@@ -18,12 +18,10 @@ from sklearn.metrics import (accuracy_score, classification_report,
                              confusion_matrix, roc_auc_score, roc_curve)
 from sklearn.inspection import permutation_importance
 
-# ── 1. Load Dataset ──────────────────────────────────────────
 df = pd.read_csv('smart_grid_stability.csv')
 print("Dataset shape:", df.shape)
 print(df['stabf'].value_counts())
 
-# ── 2. Preprocessing ─────────────────────────────────────────
 df = df.drop(columns=['stab'])           # remove to prevent leakage
 le = LabelEncoder()
 df['stabf'] = le.fit_transform(df['stabf'])   # stable=1, unstable=0
@@ -38,13 +36,11 @@ scaler = StandardScaler()
 X_train_sc = scaler.fit_transform(X_train)
 X_test_sc  = scaler.transform(X_test)
 
-# ── 3. Train SVM ─────────────────────────────────────────────
 model = SVC(kernel='rbf', C=10, gamma='scale',
             probability=True, random_state=42)
 model.fit(X_train_sc, y_train)
 print("Model trained successfully.")
 
-# ── 4. Evaluate ──────────────────────────────────────────────
 y_pred  = model.predict(X_test_sc)
 y_proba = model.predict_proba(X_test_sc)[:, 1]
 
@@ -54,13 +50,11 @@ print(classification_report(y_test, y_pred,
 print("Test Accuracy :", accuracy_score(y_test, y_pred))
 print("AUC-ROC       :", roc_auc_score(y_test, y_proba))
 
-# ── 5. Cross-Validation ──────────────────────────────────────
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 cv_scores = cross_val_score(model, X_train_sc, y_train,
                              cv=cv, scoring='accuracy')
 print(f"\nCV Accuracy: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}")
 
-# ── 6. Confusion Matrix ──────────────────────────────────────
 cm = confusion_matrix(y_test, y_pred)
 plt.figure(figsize=(6, 5))
 sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
@@ -72,7 +66,6 @@ plt.savefig('confusion_matrix.png', dpi=300)
 plt.close()
 print("Saved: confusion_matrix.png")
 
-# ── 7. ROC Curve ─────────────────────────────────────────────
 fpr, tpr, _ = roc_curve(y_test, y_proba)
 auc_val = roc_auc_score(y_test, y_proba)
 plt.figure(figsize=(6, 5))
@@ -87,7 +80,6 @@ plt.savefig('roc_curve.png', dpi=300)
 plt.close()
 print("Saved: roc_curve.png")
 
-# ── 8. Feature Importance ────────────────────────────────────
 perm = permutation_importance(model, X_test_sc, y_test,
                               n_repeats=10, random_state=42,
                               scoring='accuracy')
@@ -101,7 +93,6 @@ plt.savefig('feature_importance.png', dpi=300)
 plt.close()
 print("Saved: feature_importance.png")
 
-# ── 9. Kernel Comparison ─────────────────────────────────────
 print("\n── Kernel Comparison ──")
 for k in ['rbf', 'linear', 'poly', 'sigmoid']:
     m = SVC(kernel=k, C=10, gamma='scale', random_state=42)
@@ -109,7 +100,6 @@ for k in ['rbf', 'linear', 'poly', 'sigmoid']:
     acc = accuracy_score(y_test, m.predict(X_test_sc))
     print(f"  Kernel={k:<8}: {acc:.4f}")
 
-# ── 10. Save Model ───────────────────────────────────────────
 joblib.dump({'model': model, 'scaler': scaler}, 'svm_grid_model.pkl')
 size_kb = os.path.getsize('svm_grid_model.pkl') // 1024
 print(f"\nModel saved: svm_grid_model.pkl ({size_kb} KB)")
