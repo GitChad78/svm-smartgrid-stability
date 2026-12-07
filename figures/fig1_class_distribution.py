@@ -1,7 +1,6 @@
 # Figure 1: Class Distribution in the UCI Smart Grid Stability Dataset
 # Author : Soham Ambudkar
-# Output : output_figures/fig1_class_distribution.png  (300 DPI)
-# Usage  : python figures/fig1_class_distribution.py
+# Output : figures/fig1_class_distribution.png
 # Requires: pip install matplotlib
 
 import matplotlib
