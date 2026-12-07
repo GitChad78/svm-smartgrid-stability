@@ -1,7 +1,6 @@
 # Graphical Abstract: Research Pipeline Overview
 # Author : Soham Ambudkar
-# Output : output_figures/fig_graphical_abstract.png  (300 DPI)
-# Usage  : python figures/fig_graphical_abstract.py
+# Output : fig_graphical_abstract.png  
 # Requires: pip install matplotlib
 
 import matplotlib
