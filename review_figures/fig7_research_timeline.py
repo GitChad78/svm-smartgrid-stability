@@ -1,6 +1,6 @@
 """
 Smart Grid Stability Research Timeline (2018-2026)
-Author: Pablo Soham | Don Bosco Symposium on AI in Education 2026
+Author: Soham Ambudkar
 Output: review_figures/smart_grid_timeline_2018_2026.png (400 DPI)
 Run:    python review_figures/fig_timeline.py
 """
