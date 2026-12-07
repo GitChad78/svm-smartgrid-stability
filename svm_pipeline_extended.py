@@ -19,13 +19,13 @@ from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val
 from sklearn.metrics import (accuracy_score, classification_report,
                              confusion_matrix, roc_auc_score, roc_curve)
 
-# ── 1. Load Dataset ──────────────────────────────────────────────────────────
+
 print("Loading dataset...")
 df = pd.read_csv('smart_grid_stability.csv')
 print(f"Dataset shape: {df.shape}")
 print(df['stabf'].value_counts())
 
-# ── 2. Preprocessing ─────────────────────────────────────────────────────────
+
 df = df.drop(columns=['stab'])
 le = LabelEncoder()
 df['stabf'] = le.fit_transform(df['stabf'])
@@ -42,7 +42,7 @@ X_test_sc  = scaler.transform(X_test)
 
 print(f"\nTrain: {X_train.shape[0]} samples | Test: {X_test.shape[0]} samples")
 
-# ── 3. Define Classifiers ────────────────────────────────────────────────────
+
 classifiers = {
     'SVM (RBF)'       : SVC(kernel='rbf', C=10, gamma='scale',
                             probability=True, random_state=42),
@@ -52,11 +52,11 @@ classifiers = {
                             random_state=42),
 }
 
-# ── 4. Train and Evaluate ────────────────────────────────────────────────────
+# training
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 results = {}
 
-print("\n── Classifier Comparison ──────────────────────────────────────")
+print("\nClassifier Comparison")
 print(f"{'Classifier':<20} {'Accuracy':>10} {'AUC':>8} {'CV Mean':>10} {'CV Std':>8}")
 print("-" * 62)
 
@@ -83,12 +83,12 @@ for name, clf in classifiers.items():
     print(f"{name:<20} {acc:>10.4f} {auc:>8.4f} "
           f"{cv_scores.mean():>10.4f} {cv_scores.std():>8.4f}")
 
-# ── 5. Detailed Report for SVM ───────────────────────────────────────────────
+# SVM report
 print("\n── Detailed Classification Report: SVM (RBF) ──────────────────")
 print(classification_report(y_test, results['SVM (RBF)']['y_pred'],
       target_names=['unstable', 'stable']))
 
-# ── 6. Comparison Bar Chart ──────────────────────────────────────────────────
+# comparison bar  graph
 os.makedirs('output_figures', exist_ok=True)
 names = list(results.keys())
 accs  = [results[n]['acc']     for n in names]
@@ -126,7 +126,7 @@ plt.savefig('output_figures/fig5_classifier_comparison.png',
 plt.close()
 print("Saved: output_figures/fig5_classifier_comparison.png")
 
-# ── 7. ROC Curves Comparison ─────────────────────────────────────────────────
+#ROC comparison
 colors_roc = ['#1A3C5E', '#1A6E3C', '#8B0000']
 fig, ax = plt.subplots(figsize=(7, 6))
 
@@ -150,7 +150,7 @@ plt.savefig('output_figures/fig6_roc_comparison.png',
 plt.close()
 print("Saved: output_figures/fig6_roc_comparison.png")
 
-# ── 8. Save Best Model ───────────────────────────────────────────────────────
+# save best model
 best_name = max(results, key=lambda n: results[n]['acc'])
 joblib.dump({'model' : results[best_name]['clf'],
              'scaler': scaler,
