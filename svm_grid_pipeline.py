@@ -1,7 +1,7 @@
-# ============================================================
+
 # SVM-Based Smart Grid Stability Classification
 # Applied Machine Learning — Research Paper
-# ============================================================
+
 
 import pandas as pd
 import numpy as np
