@@ -1,14 +1,14 @@
 """
 Figure 4: Accuracy Comparison Across Studies (2021-2026)
 Author: Soham Ambudkar
-Output: review_figures/fig4_accuracy_comparison.png (300 DPI)
-Run:    python review_figures/fig4_accuracy_comparison.py
+Output: review_images/fig4_accuracy_comparison.png (300 DPI)
+Run:    python review_images/fig4_accuracy_comparison.py
 """
 import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-os.makedirs('review_figures', exist_ok=True)
+os.makedirs('review_images', exist_ok=True)
 
 BD='#1A3C5E'; BM='#2C5F8A'; GN='#1A6E3C'
 OR='#E67E22'; RD='#8B0000'; TL='#148F77'; PU='#8E44AD'
@@ -70,5 +70,5 @@ ax.text(8.6,97.6,'Very Good (97-99%)',fontsize=8,color=BM,style='italic')
 ax.text(8.6,95.2,'Competitive (95-97%)',fontsize=8,color=OR,style='italic')
 
 plt.tight_layout()
-plt.savefig('review_figures/fig4_accuracy_comparison.png',dpi=300,bbox_inches='tight')
+plt.savefig('review_images/fig4_accuracy_comparison.png',dpi=300,bbox_inches='tight')
 plt.show()
