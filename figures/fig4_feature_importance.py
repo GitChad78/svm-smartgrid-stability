@@ -1,5 +1,5 @@
 # Figure 4: Permutation Feature Importance — SVM (RBF Kernel)
-# Author : Pablo Soham | 2nd Year CS | 2026
+# Author : Soham Ambudkar
 # Output : output_figures/fig4_feature_importance.png  (300 DPI)
 # Usage  : python figures/fig4_feature_importance.py
 # Requires: pip install matplotlib numpy scikit-learn
