@@ -84,7 +84,7 @@ for name, clf in classifiers.items():
           f"{cv_scores.mean():>10.4f} {cv_scores.std():>8.4f}")
 
 # SVM report
-print("\n── Detailed Classification Report: SVM (RBF) ──────────────────")
+print("\n── Detailed Classification Report: SVM (RBF)")
 print(classification_report(y_test, results['SVM (RBF)']['y_pred'],
       target_names=['unstable', 'stable']))
 
