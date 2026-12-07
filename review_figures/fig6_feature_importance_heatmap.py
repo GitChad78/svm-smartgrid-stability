@@ -1,8 +1,8 @@
 """
 Figure 6: Feature Importance Heatmap
 Author: Soham Ambudkar
-Output: review_figures/fig6_feature_importance_heatmap.png (300 DPI)
-Run:    python review_figures/fig6_feature_importance_heatmap.py
+Output: review_images/fig6_feature_importance_heatmap.png (300 DPI)
+Run:    python review_images/fig6_feature_importance_heatmap.py
 """
 import matplotlib
 matplotlib.use('Agg')
@@ -12,7 +12,7 @@ from matplotlib.patches import Patch
 import numpy as np
 import os
 
-os.makedirs('review_figures', exist_ok=True)
+os.makedirs('review_images', exist_ok=True)
 
 BD='#1A3C5E'; GR='#7F8C8D'
 plt.rcParams.update({'font.family':'DejaVu Sans','figure.facecolor':'white'})
@@ -85,6 +85,6 @@ ax2.legend(handles=legend_els,loc='lower right',fontsize=8.5)
 fig.suptitle('Figure 6: Feature Importance Analysis - UCI Smart Grid Stability Dataset\n'
     'Reaction-time parameters dominate; consumption parameters negligible across all classifiers',
     fontsize=12,color=BD,y=1.01,fontweight='bold')
-plt.savefig('review_figures/fig6_feature_importance_heatmap.png',dpi=300,bbox_inches='tight')
+plt.savefig('review_images/fig6_feature_importance_heatmap.png',dpi=300,bbox_inches='tight')
 plt.close()
-print("Saved: review_figures/fig6_feature_importance_heatmap.png")
+print("Saved: review_images/fig6_feature_importance_heatmap.png")
