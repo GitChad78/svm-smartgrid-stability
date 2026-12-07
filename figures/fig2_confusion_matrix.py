@@ -1,5 +1,5 @@
 # Figure 2: Confusion Matrix — SVM (RBF Kernel)
-# Author : Pablo Soham | 2nd Year CS | 2026
+# Author : Soham Ambudkar
 # Output : output_figures/fig2_confusion_matrix.png  (300 DPI)
 # Usage  : python figures/fig2_confusion_matrix.py
 # Requires: pip install matplotlib numpy
