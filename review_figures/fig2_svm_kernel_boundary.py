@@ -1,6 +1,6 @@
 """
 Figure 2: SVM Kernel Decision Boundary Visualisation
-Author: Soham | Don Bosco Symposium on AI in Education 2026
+Author: Soham Ambudkar
 Output: review_figures/fig2_svm_kernel_boundary.png (300 DPI)
 Run:    python review_figures/fig2_svm_kernel_boundary.py
 """
