@@ -1,6 +1,6 @@
 # Figure 3: ROC Curve — SVM (RBF Kernel)
 # Author : Soham Ambudkar
-# Output : output_figures/fig3_roc_curve.png
+# Output : fig3_roc_curve.png
 # Requires: pip install matplotlib numpy scikit-learn
 #
 # OPTION A (default): smooth curve approximating AUC = 0.9964
