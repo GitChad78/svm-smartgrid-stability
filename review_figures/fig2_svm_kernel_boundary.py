@@ -1,8 +1,8 @@
 """
 Figure 2: SVM Kernel Decision Boundary Visualisation
 Author: Soham Ambudkar
-Output: review_figures/fig2_svm_kernel_boundary.png (300 DPI)
-Run:    python review_figures/fig2_svm_kernel_boundary.py
+Output: review_images/fig2_svm_kernel_boundary.png (300 DPI)
+Run:    python review_images/fig2_svm_kernel_boundary.py
 """
 import matplotlib
 matplotlib.use('Agg')
@@ -12,7 +12,7 @@ from sklearn.svm import SVC
 from sklearn.preprocessing import StandardScaler
 import os
 
-os.makedirs('review_figures', exist_ok=True)
+os.makedirs('review_images', exist_ok=True)
 
 np.random.seed(42)
 BD='#1A3C5E'; RD='#8B0000'
@@ -80,6 +80,6 @@ fig.suptitle('Figure 2: SVM Kernel Decision Boundaries - 2D Projection (tau1 vs 
     'RBF kernel captures the nonlinear stability boundary best',
     fontsize=12,color=BD,y=1.01,fontweight='bold')
 plt.tight_layout()
-plt.savefig('review_figures/fig2_svm_kernel_boundary.png',dpi=300,bbox_inches='tight')
+plt.savefig('review_images/fig2_svm_kernel_boundary.png',dpi=300,bbox_inches='tight')
 plt.close()
-print("Saved: review_figures/fig2_svm_kernel_boundary.png")
+print("Saved: review_images/fig2_svm_kernel_boundary.png")
