@@ -1,4 +1,3 @@
-# ─────────────────────────────────────────────────────────────────────────────
 # Figure 5: Classifier Comparison Bar Chart
 # Figure 6: ROC Curves — All Classifiers
 # Author : Soham Ambudkar
@@ -8,7 +7,7 @@
 # Note   : Run svm_pipeline_extended.py first to generate results,
 #          OR run this script standalone using the reported values below.
 # Requires: pip install matplotlib numpy scikit-learn
-# ─────────────────────────────────────────────────────────────────────────────
+
 
 import matplotlib
 matplotlib.use('Agg')
